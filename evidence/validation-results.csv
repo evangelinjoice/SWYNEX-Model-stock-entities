@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 records parsed; 24 unique movement IDs,24 records parsed; 24 unique movement IDs,PASS,evidence/validation-log.txt — T01
+T02,Missing or empty input,Empty CSV header-only file returns 0 movements,0 movements returned,PASS,evidence/validation-log.txt — T02
+T03,Constraint violation,Zero quantity is rejected,IllegalArgumentException raised; movement rejected,PASS,evidence/validation-log.txt — T03

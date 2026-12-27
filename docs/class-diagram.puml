@@ -1,0 +1,28 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Item {
+  - sku: String {readOnly}
+  + Item(sku: String)
+  + getSku(): String
+}
+class StockMovement {
+  - movementId: String {readOnly}
+  - sku: String {readOnly}
+  - direction: Direction {readOnly}
+  - quantity: int {readOnly}
+  - warehouse: String {readOnly}
+  + StockMovement(...)
+  + getters()
+}
+enum Direction { IN; OUT }
+class WarehouseStock {
+  - sku: String {readOnly}
+  - warehouse: String {readOnly}
+  - quantityOnHand: int
+  + apply(movement): void
+  + getQuantityOnHand(): int
+}
+Item "1" <-- "0..*" StockMovement : identifies
+WarehouseStock "1" <-- "0..*" StockMovement : aggregates
+StockMovement --> Direction
+@enduml

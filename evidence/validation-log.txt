@@ -1,0 +1,12 @@
+Command:
+javac -d out src/main/java/com/swynex/warehouse/*.java
+java -cp out com.swynex.warehouse.Main data/practice-data.csv output/stock-summary.csv
+java -cp out com.swynex.warehouse.ValidationChecks
+
+Observed:
+Processed movements: 24
+Stock summary written to: output/stock-summary.csv
+T01 normal input: expected 24 unique movements; observed 24 movements, 24 unique IDs; PASS
+T02 empty input: expected 0 movements; observed 0; PASS
+T03 zero quantity: expected rejection; observed rejected; PASS
+Validation result: 3/3 passed
